@@ -1,0 +1,31 @@
+// Abre as imagens da galeria em uma janela maior
+const itensGaleria = document.querySelectorAll(".item-galeria");
+const modalFundo = document.getElementById("modalFundo");
+const modalTitulo = document.getElementById("modalTitulo");
+const modalTexto = document.getElementById("modalTexto");
+const modalImagem = document.getElementById("modalImagem");
+const fecharModal = document.getElementById("fecharModal");
+
+itensGaleria.forEach(function(item) {
+    item.addEventListener("click", function() {
+        modalTitulo.textContent = item.dataset.titulo;
+        modalTexto.textContent = item.dataset.texto;
+        modalImagem.src = item.dataset.imagem;
+        modalImagem.alt = item.dataset.titulo;
+
+        modalFundo.classList.add("ativo");
+    });
+});
+
+fecharModal.addEventListener("click", fecharJanela);
+
+modalFundo.addEventListener("click", function(evento) {
+    if (evento.target === modalFundo) {
+        fecharJanela();
+    }
+});
+
+function fecharJanela() {
+    modalFundo.classList.remove("ativo");
+    modalImagem.src = "";
+}
